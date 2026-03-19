@@ -1,0 +1,5 @@
+rootProject.name = 'Alousta-Platform'
+
+include 'api-gateway'
+include 'discovery-server'
+include 'business-service'

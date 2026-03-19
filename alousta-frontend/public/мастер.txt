@@ -1,0 +1,96 @@
+import { useEffect, useState } from "react";
+import { Button } from "../../components/ui/button";
+
+export const MasterDashboard = () => {
+    const [masterName, setMasterName] = useState("Usta");
+    const [category, setCategory] = useState("");
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        const role = localStorage.getItem("selectedRole");
+
+        // 1. Если нет токена — отправляем ИМЕННО на master-login
+        if (!token) {
+            window.location.href = "/master-login";
+            return;
+        }
+
+        // 2. Если зашел КЛИЕНТ — выгоняем его в его кабинет
+        // (Удаляем проверку на MASTER, так как мы и так на этой странице)
+        if (role === "CUSTOMER" || role === "ROLE_CUSTOMER") {
+            window.location.href = "/customer-dashboard";
+            return;
+        }
+
+        // 3. Загрузка данных
+        const pendingData = localStorage.getItem("pendingData");
+        if (pendingData) {
+            try {
+                const parsed = JSON.parse(pendingData);
+                setMasterName(parsed.firstName || "Usta");
+                setCategory(parsed.category || "Mütəxəssis");
+            } catch (e) {
+                console.error("Error parsing pendingData", e);
+            }
+        }
+    }, []);
+
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        window.location.href = "/";
+    };
+
+    return (
+        <div className="min-h-screen bg-[#F0F2F5] font-['Poppins'] p-8">
+            {/* Хедер Мастера */}
+            <header className="max-w-[1200px] mx-auto flex justify-between items-center bg-[#2D3436] p-6 rounded-[20px] shadow-lg mb-10 text-white">
+                <div className="flex items-center gap-4">
+                    <img src="/group-7067.png" className="w-[60px] brightness-200" alt="Logo" />
+                    <div>
+                        <h1 className="text-2xl font-bold">Alo Usta <span className="text-[#FFE273] text-sm ml-2">Master Panel</span></h1>
+                    </div>
+                </div>
+                <div className="flex items-center gap-6">
+                    <div className="text-right">
+                        <p className="font-medium">Xoş gəlmisiniz, {masterName}!</p>
+                        <p className="text-xs text-[#FFE273]">{category}</p>
+                    </div>
+                    <Button
+                        onClick={handleLogout}
+                        className="bg-[#E02323] hover:bg-white hover:text-[#E02323] transition-all rounded-[12px] px-6"
+                    >
+                        Çıxış
+                    </Button>
+                </div>
+            </header>
+
+            {/* Контент Мастера */}
+            <main className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-4 gap-8">
+                {/* Статистика */}
+                <div className="lg:col-span-1 space-y-6">
+                    <div className="bg-white p-6 rounded-[25px] shadow-sm border-t-4 border-[#FFE273]">
+                        <p className="text-gray-500 text-sm">Reytinq</p>
+                        <p className="text-2xl font-bold">5.0 ⭐</p>
+                    </div>
+                    <div className="bg-white p-6 rounded-[25px] shadow-sm border-t-4 border-green-500">
+                        <p className="text-gray-500 text-sm">Tamamlanmış işlər</p>
+                        <p className="text-2xl font-bold">0</p>
+                    </div>
+                </div>
+
+                {/* Основная рабочая зона */}
+                <div className="lg:col-span-3 bg-white p-10 rounded-[30px] shadow-sm min-h-[500px] relative overflow-hidden">
+                    <div className="flex justify-between items-center mb-8">
+                        <h2 className="text-2xl font-bold text-[#2D3436]">Yeni Sifarişlər</h2>
+                        <span className="bg-[#FFE273] px-4 py-1 rounded-full text-xs font-bold">Gözləmədə</span>
+                    </div>
+
+                    <div className="flex flex-col items-center justify-center h-full py-20 text-center">
+                        <div className="text-6xl mb-4">📋</div>
+                        <h3 className="text-xl font-semibold text-gray-400">Hələ ki, yeni sifarişiniz yoxdur.</h3>
+                        <p className="text-gray-400 max-w-[300px] mt-2">Sifariş gəldikdə burada bildiriş görünəcək.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    );
+};

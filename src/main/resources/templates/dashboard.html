@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Личный кабинет</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; }
+        .container { background: #f4f4f4; padding: 20px; border-radius: 10px; display: inline-block; min-width: 300px; }
+        .logout {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #ff4444;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .logout:hover { background-color: #cc0000; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Добро пожаловать в систему!</h1>
+    <p>Вы успешно авторизованы.</p>
+    <hr>
+
+    <a th:href="@{/auth/logout}" class="logout">Выйти из системы</a>
+</div>
+</body>
+</html>

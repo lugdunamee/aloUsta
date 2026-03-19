@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding-top: 50px; }
+        form { display: flex; flex-direction: column; width: 300px; gap: 10px; border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+        input { padding: 8px; }
+        button { padding: 10px; background: #28a745; color: white; border: none; cursor: pointer; border-radius: 4px; }
+        .alert { width: 300px; padding: 10px; margin-bottom: 10px; border-radius: 4px; text-align: center; }
+        .alert-danger { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+
+<div th:if="${errorMessage}" class="alert alert-danger">
+    <p th:text="${errorMessage}" style="margin: 0;"></p>
+</div>
+
+<form th:action="@{/auth/register}" method="post">
+    <h2 style="margin-top: 0;">Регистрация</h2>
+    <input type="text" name="username" placeholder="Логин" required>
+    <input type="password" name="password" placeholder="Пароль" required>
+    <button type="submit">Зарегистрироваться</button>
+    <a href="/auth/login-page" style="text-align: center; font-size: 14px; color: #666; text-decoration: none; margin-top: 5px;">Уже есть аккаунт?</a>
+</form>
+
+</body>
+</html>

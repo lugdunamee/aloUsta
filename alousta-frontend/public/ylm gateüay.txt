@@ -1,0 +1,49 @@
+server:
+  port: 9092
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+          lower-case-service-id: true
+      # ВОТ ЭТА СЕКЦИЯ ДОЛЖНА БЫТЬ ТУТ:
+      routes:
+        # 1. AUTH SERVICE
+        - id: public_auth
+          uri: lb://AUTH-SERVICE
+          predicates:
+            - Path=/auth/request-otp,/auth/register,/auth/verify-otp,/auth/login,/auth/reset-password/**
+
+        # 2. BUSINESS SERVICE
+        - id: business-service-route
+          uri: lb://BUSINESS-SERVICE
+          predicates:
+            - Path=/api/v1/**
+          filters:
+            # 1. Сначала применяем ваш фильтр авторизации
+            - AuthenticationFilter
+            # 2. Затем переписываем путь
+
+
+logging:
+  level:
+    org.springframework.cloud.gateway: TRACE
+    org.springframework.security: TRACE
+    org.example.apigateway: TRACE
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: Auth Service
+        url: /auth/v3/api-docs
+      - name: Business Service
+        url: /api/v1/v3/api-docs
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
